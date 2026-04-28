@@ -6,15 +6,18 @@ This guide explains how to set up **Apache Airflow** in a Python virtual environ
 
 Run this in windows search
 
-Turn Windows features on or off
+Search "Turn Windows features on or off" in system and turn on "Windows Subsystem for Linux" then click ok.
 
-Run this in command prompt
+Run this in command prompt to install ubuntu
 
 wsl --install
 
+Open Ubuntu command prompt and run below commands:
 ## Step 1: Update Your System
 
 sudo apt update
+
+then enter your password
 
 ## Step 2: Install Python and Virtual Environment
 
