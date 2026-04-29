@@ -1,0 +1,54 @@
+Terminal 1: Scheduler (Keep running)
+-------------------------------------
+cd /mnt/d/airflow/airflow_project
+source airflow_venv/bin/activate
+export AIRFLOW_HOME=/mnt/d/airflow/airflow_project
+airflow scheduler
+
+Terminal 2: Webserver (Keep running)
+-------------------------------------
+cd /mnt/d/airflow/airflow_project
+source airflow_venv/bin/activate
+export AIRFLOW_HOME=/mnt/d/airflow/airflow_project
+airflow webserver --port 8085
+
+Terminal 3: Practice/Reload (New each time)
+-------------------------------------
+cd /mnt/d/airflow/airflow_project
+source airflow_venv/bin/activate
+export AIRFLOW_HOME=/mnt/d/airflow/airflow_project
+
+
+Everyday Commands (Terminal 3)
+Reload new DAGs:
+----------------
+airflow dags reserialize
+
+List all DAGs:
+-------------------------------------
+airflow dags list
+
+Test DAG file syntax:
+-------------------------------------
+python dags/email.py
+
+View DAG graph:
+-------------------------------------
+airflow dags show email_alert
+
+Trigger DAG manually:
+-------------------------------------
+airflow dags trigger email_alert
+
+
+Test specific task:
+-------------------------------------
+airflow tasks test email_alert success_task 2026-04-29
+
+
+VS Code Workflow
+1. Open folder: /mnt/d/airflow/airflow_project
+2. Edit DAGs: Inside dags/ folder
+3. Save file: Ctrl+S
+4. Reload: Run airflow dags reserialize in Terminal-3
+5. Check UI: Refresh localhost:8085
